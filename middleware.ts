@@ -7,8 +7,9 @@ export function middleware(request: NextRequest) {
   
   console.log('🔍 Middleware:', { hostname, pathname: url.pathname })
 
-  // Platform domain: motoyard.mktgdime.com or localhost
-  const isPlatformDomain = hostname === 'motoyard.mktgdime.com' || 
+  // Platform domain: motoyard.marketingdime.com or localhost
+  const isPlatformDomain = hostname === 'motoyard.marketingdime.com' || 
+                           hostname === 'motoyard.mktgdime.com' || 
                            hostname === 'localhost:3000' ||
                            hostname.startsWith('localhost') ||
                            hostname.startsWith('127.0.0.1') ||
@@ -30,9 +31,10 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Subdomain detection: *.motoyard.mktgdime.com
-  if (hostname.endsWith('.motoyard.mktgdime.com') && hostname !== 'motoyard.mktgdime.com') {
-    const subdomain = hostname.replace('.motoyard.mktgdime.com', '')
+  // Subdomain detection: *.motoyard.marketingdime.com (or legacy *.motoyard.mktgdime.com)
+  if ((hostname.endsWith('.motoyard.marketingdime.com') && hostname !== 'motoyard.marketingdime.com') ||
+      (hostname.endsWith('.motoyard.mktgdime.com') && hostname !== 'motoyard.mktgdime.com')) {
+    const subdomain = hostname.replace('.motoyard.marketingdime.com', '').replace('.motoyard.mktgdime.com', '')
     
     console.log('🏢 Detected subdomain:', subdomain)
     

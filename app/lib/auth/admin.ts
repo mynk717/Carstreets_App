@@ -83,7 +83,7 @@ export async function verifyAdminAuth(request: NextRequest): Promise<AuthResult>
 export function getCompanyInfo() {
   return {
     name: COMPANY_NAME,
-    domain: process.env.COMPANY_DOMAIN || "mktgdime.com",
+    domain: process.env.COMPANY_DOMAIN || "marketingdime.com",
     legalName: process.env.COMPANY_LEGAL_NAME || "MKTDM Media and Marketing OPC Pvt Ltd",
     adminEmail: ADMIN_EMAIL,
     carStreetsApp: process.env.CARSTREETS_BRAND || "CarStreetsApp",
@@ -95,6 +95,7 @@ export function getCompanyInfo() {
  */
 export function hasMarketingDimeAccess(userEmail: string): boolean {
   return userEmail === ADMIN_EMAIL || 
+  userEmail.endsWith("@marketingdime.com") || 
   userEmail.endsWith("@mktgdime.com") || 
   userEmail === "shukla.mayank247@gmail.com";
 }

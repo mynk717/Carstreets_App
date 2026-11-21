@@ -42,7 +42,7 @@ export const authOptions: NextAuthOptions = {
         email: {
           label: "Email",
           type: "email",
-          placeholder: "mayank@mktgdime.com",
+          placeholder: "mayank@marketingdime.com",
         },
         password: { label: "Password", type: "password" },
       },

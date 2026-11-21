@@ -77,8 +77,8 @@ export async function POST(request: NextRequest) {
       }
     })
 
-    // Generate redirect URL to mktgdime.com payment page
-    const paymentUrl = `https://mktgdime.com/payments?${new URLSearchParams({
+    // Generate redirect URL to marketingdime.com payment page
+    const paymentUrl = `https://marketingdime.com/payments?${new URLSearchParams({
       service: 'MotoYard Dealership',
       tier: `${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan`,
       price: planAmount.toString(),
