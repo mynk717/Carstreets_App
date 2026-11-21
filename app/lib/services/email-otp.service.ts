@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder_key');
 
 interface SendEmailOTPResult {
   success: boolean;
@@ -71,7 +71,7 @@ export class EmailOTPService {
       let emailResult;
       try {
         emailResult = await resend.emails.send({
-          from: process.env.EMAIL_FROM || 'MotoYard <noreply@motoyard.mktgdime.com>',
+          from: process.env.EMAIL_FROM || 'MotoYard <noreply@motoyard.marketingdime.com>',
           to: email,
           subject: 'Your MotoYard Verification Code',
           html: `

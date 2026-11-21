@@ -55,7 +55,7 @@ export async function PATCH(
     }
 
     // Upgrade - requires payment
-    const paymentUrl = `https://mktgdime.com/payment?${new URLSearchParams({
+    const paymentUrl = `https://marketingdime.com/payment?${new URLSearchParams({
       service: 'MotoYard Plan Upgrade',
       tier: `${newPlan.charAt(0).toUpperCase() + newPlan.slice(1)} Plan`,
       price: newPrice.toString(),

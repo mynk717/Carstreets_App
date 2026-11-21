@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       }
   
       // Paid plans: Redirect to payment
-      const paymentUrl = `https://mktgdime.com/payment?${new URLSearchParams({
+      const paymentUrl = `https://marketingdime.com/payment?${new URLSearchParams({
         service: 'MotoYard Dealership',
         tier: selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1) + ' Plan',
         price: planAmount.toString(),

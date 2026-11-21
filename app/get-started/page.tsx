@@ -456,7 +456,7 @@ export default function GetStartedPage() {
                         className={`rounded-r-none ${errors.subdomain ? 'border-red-500' : ''}`}
                       />
                       <span className="bg-gray-100 border border-l-0 border-gray-300 px-4 py-2 rounded-r-lg text-gray-600">
-                        .motoyard.mktgdime.com
+                        .motoyard.marketingdime.com
                       </span>
                     </div>
                     
@@ -470,7 +470,7 @@ export default function GetStartedPage() {
                     {!subdomainStatus.checking && subdomainStatus.available === true && (
                       <p className="text-green-500 text-sm mt-1 flex items-center gap-2">
                         <CheckCircle className="w-4 h-4" />
-                        ✓ Available! Your website will be: {formData.subdomain}.motoyard.mktgdime.com
+                        ✓ Available! Your website will be: {formData.subdomain}.motoyard.marketingdime.com
                       </p>
                     )}
                     

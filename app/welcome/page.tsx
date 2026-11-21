@@ -9,8 +9,8 @@ function WelcomeContent() {
   const searchParams = useSearchParams();
   const subdomain = searchParams.get('subdomain');
   
-  const storefrontUrl = `https://${subdomain}.motoyard.mktgdime.com`;
-  const dashboardUrl = `https://motoyard.mktgdime.com/dealers/${subdomain}/dashboard`;
+  const storefrontUrl = `https://${subdomain}.motoyard.marketingdime.com`;
+  const dashboardUrl = `https://motoyard.marketingdime.com/dealers/${subdomain}/dashboard`;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center p-4">
@@ -121,8 +121,8 @@ function WelcomeContent() {
         {/* Help Text */}
         <p className="text-center text-gray-500 text-sm mt-6">
           Need help? Contact us at{' '}
-          <a href="mailto:support@mktgdime.com" className="text-blue-600 hover:text-blue-700">
-            support@mktgdime.com
+          <a href="mailto:support@marketingdime.com" className="text-blue-600 hover:text-blue-700">
+            support@marketingdime.com
           </a>
         </p>
       </div>

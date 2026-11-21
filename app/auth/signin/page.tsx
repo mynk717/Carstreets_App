@@ -168,7 +168,7 @@ export default function SignInPage() {
 
         {/* Footer Help Text */}
         <p className="text-center text-xs text-slate-500 mt-6">
-          Need help? <a href="mailto:support@mktgdime.com" className="text-blue-600 hover:text-blue-700">Contact Support</a>
+          Need help? <a href="mailto:support@marketingdime.com" className="text-blue-600 hover:text-blue-700">Contact Support</a>
         </p>
       </div>
     </div>

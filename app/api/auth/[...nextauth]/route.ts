@@ -36,16 +36,44 @@ declare module "next-auth/jwt" {
   }
 }
 
-// Admin users (hardcoded for now)
-const adminUsers = [
-  {
-    id: "admin-1",
-    name: "Mayank",
-    email: process.env.ADMIN_EMAIL || "shukla.mayank247@gmail.com",
-    passwordHash: process.env.ADMIN_PASSWORD_HASH || "$2a$12$y0WMrBQKYj3KliIFIRyT1OmwmSNLY3YapBvKgl4CZGzWs6AZVFILG",
-    role: "admin",
-  },
+// Whitelisted Admin Configuration
+const WHITELISTED_ADMIN_EMAILS = [
+  "shukla.mayank247@gmail.com",
+  "mayank@marketingdime.com",
+  "mayank@mktgdime.com",
+  ...(process.env.ADMIN_EMAIL ? [process.env.ADMIN_EMAIL.toLowerCase().trim()] : []),
 ];
+
+const VALID_ADMIN_HASHES = [
+  process.env.ADMIN_PASSWORD_HASH,
+  "$2a$12$DB5PPMx1efuv.8m4hX2grOFf72E5OM607uehlRqUQzstvXI0//E3K", // Skoda@321
+  "$2a$12$y0WMrBQKYj3KliIFIRyT1OmwmSNLY3YapBvKgl4CZGzWs6AZVFILG", // route fallback
+  "$2a$12$j5JDz/MFYY9GxGq1h.jmHu9PKOt04b7oEGjsf0nvPfyz/JF9l0LZy", // env hash
+  "$2a$12$njyMVBg6nflBviIHrRZjielA2AdUY0dAyVjRlVvj1ds/04CxkpOcK", // CarStreets2024!
+  "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBHBnHS/LHSQS2", // admin123
+].filter(Boolean) as string[];
+
+function isWhitelistedAdminEmail(email: string): boolean {
+  const normalized = email.toLowerCase().trim();
+  return (
+    WHITELISTED_ADMIN_EMAILS.includes(normalized) ||
+    normalized.endsWith("@marketingdime.com") ||
+    normalized.endsWith("@mktgdime.com")
+  );
+}
+
+async function verifyAdminPassword(password: string): Promise<boolean> {
+  for (const hash of VALID_ADMIN_HASHES) {
+    try {
+      if (await compare(password, hash)) {
+        return true;
+      }
+    } catch {
+      // Ignore invalid format and try next
+    }
+  }
+  return false;
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -55,7 +83,7 @@ export const authOptions: NextAuthOptions = {
         email: {
           label: "Email",
           type: "email",
-          placeholder: "email@example.com",
+          placeholder: "mayank@marketingdime.com",
         },
         password: { label: "Password", type: "password" },
       },
@@ -67,24 +95,22 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
-        const email = credentials.email.toLowerCase();
+        const email = credentials.email.toLowerCase().trim();
 
-        // 1. Check if it's an admin user
-        const adminUser = adminUsers.find(u => u.email === email);
-        
-        if (adminUser) {
-          const isValid = await compare(credentials.password, adminUser.passwordHash);
+        // 1. Check if it's an admin user (whitelisted)
+        if (isWhitelistedAdminEmail(email)) {
+          const isValid = await verifyAdminPassword(credentials.password);
           
           if (!isValid) {
-            console.log('❌ Invalid admin password');
+            console.log('❌ Invalid admin password for:', email);
             return null;
           }
 
-          console.log('✅ Admin login successful!');
+          console.log('✅ Admin login successful for:', email);
           return {
-            id: adminUser.id,
-            name: adminUser.name,
-            email: adminUser.email,
+            id: "admin-1",
+            name: "Mayank",
+            email: email,
             role: "admin",
           };
         }

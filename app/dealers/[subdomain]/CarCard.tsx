@@ -15,7 +15,7 @@ export function DealerCarCard({ car, dealerSubdomain }: { car: any, dealerSubdom
   // WhatsApp share with better mobile app detection
   const handleWhatsAppShare = () => {
     const phone = '919009008756' // Your WhatsApp business number
-    const url = `https://motoyard.mktgdime.com/dealers/${dealerSubdomain}/cars/${car.id}` // ✅ FIXED
+    const url = `https://motoyard.marketingdime.com/dealers/${dealerSubdomain}/cars/${car.id}`
     const message = `Check out this ${car.title}! ₹${car.price.toLocaleString('en-IN')} - ${url}`
     
     // Use api.whatsapp.com for better mobile app detection

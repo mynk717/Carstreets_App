@@ -39,7 +39,7 @@ export function ShareCarButton({
     // Generate clean car detail URL
     const baseUrl = typeof window !== 'undefined' 
       ? window.location.origin 
-      : 'https://motoyard.mktgdime.com'
+      : 'https://motoyard.marketingdime.com'
     
     const carUrl = `${baseUrl}/dealers/${dealerSubdomain}/cars/${car.id}`
     

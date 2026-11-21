@@ -51,7 +51,7 @@ export class CatalogService {
 
     const baseUrl = dealer.customDomain
       ? `https://${dealer.customDomain}`
-      : `https://${dealer.subdomain}.motoyard.mktgdime.com`;
+      : `https://${dealer.subdomain}.motoyard.marketingdime.com`;
 
     const items: CatalogItem[] = cars.map((car) => {
      // Parse images - Handle Prisma JsonValue type
@@ -87,7 +87,7 @@ images = images.map(url => {
 }).filter(url => url.startsWith('http')); // Only keep valid URLs
 
       // Prepare images for catalog
-      const primaryImage = images[0] || 'https://motoyard.mktgdime.com/placeholder-car.jpg';
+      const primaryImage = images[0] || 'https://motoyard.marketingdime.com/placeholder-car.jpg';
       const additionalImages = images.slice(1, 10); // Up to 9 more images
 
       return {
@@ -164,7 +164,7 @@ images = images.map(url => {
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
     <title>MotoYard Vehicle Catalog</title>
-    <link>https://motoyard.mktgdime.com</link>
+    <link>https://motoyard.marketingdime.com</link>
     <description>Vehicle inventory feed</description>
     ${xmlItems}
   </channel>

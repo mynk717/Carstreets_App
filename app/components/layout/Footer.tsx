@@ -14,7 +14,7 @@ export default function Footer({
               </p>
               
               <a 
-                href="https://mktgdime.com"
+                href="https://marketingdime.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow focus:outline-none focus:ring-2 focus:ring-amber-400"
@@ -62,7 +62,7 @@ export default function Footer({
             </p>
             
             <a 
-              href="https://motoyard.mktgdime.com"
+              href="https://motoyard.marketingdime.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-400"

@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder_key');
 
 export async function POST(req: NextRequest) {
   try {
     const { email, name, subdomain } = await req.json();
 
     // FIXED: Correct URL patterns
-    const storefrontUrl = `https://${subdomain}.motoyard.mktgdime.com`;
-    const dashboardUrl = `https://motoyard.mktgdime.com/dealers/${subdomain}/dashboard`;
+    const storefrontUrl = `https://${subdomain}.motoyard.marketingdime.com`;
+    const dashboardUrl = `https://motoyard.marketingdime.com/dealers/${subdomain}/dashboard`;
 
     await resend.emails.send({
       from: process.env.EMAIL_FROM!,
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
             </div>
             <div class="footer">
               <p>© ${new Date().getFullYear()} MotoYard. All rights reserved.</p>
-              <p>Need help? <a href="mailto:support@mktgdime.com" style="color: #3b82f6;">Contact Support</a></p>
+              <p>Need help? <a href="mailto:support@marketingdime.com" style="color: #3b82f6;">Contact Support</a></p>
             </div>
           </div>
         </body>

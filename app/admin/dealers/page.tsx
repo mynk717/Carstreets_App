@@ -65,7 +65,7 @@ export default async function AdminDealersPage() {
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <a
-                    href={`https://${dealer.subdomain}.motoyard.mktgdime.com`}
+                    href={`https://${dealer.subdomain}.motoyard.marketingdime.com`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-blue-600 dark:text-blue-400 hover:underline"

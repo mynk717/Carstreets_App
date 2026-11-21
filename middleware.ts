@@ -8,7 +8,8 @@ export function middleware(request: NextRequest) {
   
   console.log('🔍 Middleware:', { hostname, pathname: url.pathname })
 
-  const isPlatformDomain = hostname === 'motoyard.mktgdime.com' || 
+  const isPlatformDomain = hostname === 'motoyard.marketingdime.com' || 
+                           hostname === 'motoyard.mktgdime.com' || 
                            hostname === 'localhost:3000' ||
                            hostname.startsWith('localhost') ||
                            hostname.startsWith('127.0.0.1') ||
@@ -28,19 +29,21 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  if (hostname.endsWith('.motoyard.mktgdime.com') && hostname !== 'motoyard.mktgdime.com') {
-  const subdomain = hostname.replace('.motoyard.mktgdime.com', '')
+  // Subdomain detection: *.motoyard.marketingdime.com (or legacy *.motoyard.mktgdime.com)
+  if ((hostname.endsWith('.motoyard.marketingdime.com') && hostname !== 'motoyard.marketingdime.com') ||
+      (hostname.endsWith('.motoyard.mktgdime.com') && hostname !== 'motoyard.mktgdime.com')) {
+    const subdomain = hostname.replace('.motoyard.marketingdime.com', '').replace('.motoyard.mktgdime.com', '')
   
-  // ✅ FIX: Don't rewrite if path already contains /dealers/{subdomain}
-  if (!url.pathname.startsWith(`/dealers/${subdomain}`)) {
-    const newUrl = url.clone()
-    newUrl.pathname = `/dealers/${subdomain}${url.pathname}`
-    return NextResponse.rewrite(newUrl)
+    // ✅ FIX: Don't rewrite if path already contains /dealers/{subdomain}
+    if (!url.pathname.startsWith(`/dealers/${subdomain}`)) {
+      const newUrl = url.clone()
+      newUrl.pathname = `/dealers/${subdomain}${url.pathname}`
+      return NextResponse.rewrite(newUrl)
+    }
+  
+    // Path already has /dealers/{subdomain}, let it through
+    return NextResponse.next()
   }
-  
-  // Path already has /dealers/{subdomain}, let it through
-  return NextResponse.next()
-}
 }
 
 export const config = {

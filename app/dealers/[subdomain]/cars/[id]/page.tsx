@@ -71,10 +71,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // Priority: Car image > Dealer logo > Fallback
     const primaryImage = carImages[0] || 
                         dealer.logo || 
-                        'https://motoyard.mktgdime.com/og-default-car.jpg'
+                        'https://motoyard.marketingdime.com/og-default-car.jpg'
 
     // Canonical URL
-    const canonicalUrl = `https://motoyard.mktgdime.com/dealers/${car.dealer.subdomain}/cars/${id}`
+    const canonicalUrl = `https://motoyard.marketingdime.com/dealers/${car.dealer.subdomain}/cars/${id}`
 
     return {
       title: `${fullTitle} - ${priceText} | ${dealerName}`,

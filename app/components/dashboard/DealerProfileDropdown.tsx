@@ -183,7 +183,7 @@ export default function DealerProfileDropdown({ dealer }: DealerProfileDropdownP
           {/* Actions */}
           <div className="p-2">
           <a
-    href={`https://${dealer.subdomain}.motoyard.mktgdime.com`}
+    href={`https://${dealer.subdomain}.motoyard.marketingdime.com`}
     target="_blank"
     rel="noopener noreferrer"
     onClick={() => setIsOpen(false)}
