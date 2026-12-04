@@ -332,18 +332,18 @@ useEffect(() => {
   return (
     <div className="space-y-6 max-w-7xl">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white">
             WhatsApp Bulk Messaging
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
             Send promotional messages to your customers
           </p>
         </div>
         {!dealer?.whatsappBusinessVerified && (
-          <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-900 rounded-lg p-3">
-            <p className="text-sm text-yellow-800 dark:text-yellow-300">
+          <div className="self-start bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-900 rounded-lg p-3">
+            <p className="text-xs sm:text-sm text-yellow-800 dark:text-yellow-300">
               ⚠️ WhatsApp not connected
             </p>
           </div>
@@ -351,7 +351,7 @@ useEffect(() => {
       </div>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <StatCard
           label="Total Contacts"
           value={contacts.length}
@@ -463,15 +463,15 @@ useEffect(() => {
         </Link>
       </div>
       {/* Templates Section */}
-<div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-  <div className="flex items-center justify-between mb-4">
-    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+<div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
       Available Templates ({templates.length})
     </h2>
     {/* ✅ ADD THIS SYNC BUTTON */}
     <button
       onClick={handleSyncTemplates}
-      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+      className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
     >
       <RefreshCw className="w-4 h-4" />
       Sync from Meta
@@ -694,13 +694,13 @@ useEffect(() => {
       </div>
 
       {/* Manage Contacts */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+        <h2 className="text-lg sm:text-xl font-semibold mb-4 text-gray-900 dark:text-white">
           Manage Contacts
         </h2>
 
-        <div className="flex gap-3 mb-4">
-          <label className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer">
+        <div className="flex flex-wrap gap-3 mb-4">
+          <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-medium min-h-[44px]">
             <Upload className="w-5 h-5" />
             {uploading ? 'Uploading...' : 'Import CSV'}
             <input
@@ -714,7 +714,7 @@ useEffect(() => {
 
           <a
             href={`/dealers/${subdomain}/dashboard/whatsapp/contacts`}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900 text-sm font-medium min-h-[44px]"
           >
             <Users className="w-5 h-5" />
             View All
@@ -723,8 +723,8 @@ useEffect(() => {
       </div>
 
       {/* Delivery Tracking */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+        <h2 className="text-lg sm:text-xl font-semibold mb-4 text-gray-900 dark:text-white">
           Delivery Performance
         </h2>
 
@@ -732,7 +732,7 @@ useEffect(() => {
           <p className="text-sm text-gray-500">No messages sent yet</p>
         ) : (
           <>
-            <div className="grid grid-cols-4 gap-3 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
               <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
                 <p className="text-xs text-gray-600">Sent</p>
                 <p className="text-2xl font-bold text-blue-600">
@@ -834,13 +834,13 @@ function StatCard({
   accent?: string
 }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-700">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
-        <div className={`${accent || 'text-gray-400'}`}>{icon}</div>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between mb-1 sm:mb-2">
+        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">{label}</p>
+        <div className={`${accent || 'text-gray-400'} shrink-0`}>{icon}</div>
       </div>
       <p
-        className={`text-3xl font-semibold ${
+        className={`text-2xl sm:text-3xl font-semibold ${
           accent || 'text-gray-900 dark:text-white'
         }`}
       >

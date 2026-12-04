@@ -33,6 +33,16 @@ export function middleware(request: NextRequest) {
   if ((hostname.endsWith('.motoyard.marketingdime.com') && hostname !== 'motoyard.marketingdime.com') ||
       (hostname.endsWith('.motoyard.mktgdime.com') && hostname !== 'motoyard.mktgdime.com')) {
     const subdomain = hostname.replace('.motoyard.marketingdime.com', '').replace('.motoyard.mktgdime.com', '')
+
+    // Allow shared platform routes (auth, password reset, onboarding, api) on dealer subdomains without rewriting
+    if (url.pathname.startsWith('/auth') ||
+        url.pathname.startsWith('/forgot-password') ||
+        url.pathname.startsWith('/reset-password') ||
+        url.pathname.startsWith('/get-started') ||
+        url.pathname.startsWith('/welcome') ||
+        url.pathname.startsWith('/api')) {
+      return NextResponse.next()
+    }
   
     // ✅ FIX: Don't rewrite if path already contains /dealers/{subdomain}
     if (!url.pathname.startsWith(`/dealers/${subdomain}`)) {

@@ -224,23 +224,23 @@ export default function DealerCalendarClient({
   return (
     <div className="space-y-6 max-w-6xl w-full overflow-x-hidden">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white">Content Calendar</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
             Review and manage AI-generated content for {dealerName}
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
-            <input type="checkbox" checked={showPlain} onChange={(e) => setShowPlain(e.target.checked)} />
+          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer min-h-[36px]">
+            <input type="checkbox" checked={showPlain} onChange={(e) => setShowPlain(e.target.checked)} className="w-4 h-4" />
             Plain-text mode (hide emojis)
           </label>
         </div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <StatCard label="Total Content" value={stats.total} />
         <StatCard label="Scheduled" value={stats.scheduled} accent="text-blue-600" />
         <StatCard label="Posted" value={stats.posted} accent="text-green-600" />
@@ -505,9 +505,9 @@ export default function DealerCalendarClient({
 
 function StatCard({ label, value, accent }: { label: string; value: number; accent?: string }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-700">
-      <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
-      <p className={`text-3xl font-semibold mt-1 ${accent || 'text-gray-900 dark:text-white'}`}>{value}</p>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+      <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{label}</p>
+      <p className={`text-2xl sm:text-3xl font-semibold mt-1 ${accent || 'text-gray-900 dark:text-white'}`}>{value}</p>
     </div>
   );
 }

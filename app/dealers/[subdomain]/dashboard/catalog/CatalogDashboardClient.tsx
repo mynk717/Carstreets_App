@@ -119,7 +119,7 @@ export default function CatalogDashboardClient({
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           label="Inventory Items"
           value={inventoryCount}
@@ -132,21 +132,23 @@ export default function CatalogDashboardClient({
           icon={<ShoppingCart />}
           accent="text-green-600"
         />
-        <StatCard
-          label="Sync Status"
-          value={catalogInfo?.status || 'Not synced'}
-          icon={catalogInfo?.status === 'synced' ? <CheckCircle2 /> : <XCircle />}
-          accent={catalogInfo?.status === 'synced' ? 'text-green-600' : 'text-gray-600'}
-        />
+        <div className="col-span-2 md:col-span-1">
+          <StatCard
+            label="Sync Status"
+            value={catalogInfo?.status || 'Not synced'}
+            icon={catalogInfo?.status === 'synced' ? <CheckCircle2 /> : <XCircle />}
+            accent={catalogInfo?.status === 'synced' ? 'text-green-600' : 'text-gray-600'}
+          />
+        </div>
       </div>
 
       {/* Last Sync Info */}
       {catalogInfo?.lastSyncedAt && (
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Last synced</p>
-              <p className="text-lg font-semibold text-gray-900 dark:text-white">
+              <p className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
                 {new Date(catalogInfo.lastSyncedAt).toLocaleString()}
               </p>
               {catalogInfo.syncError && (
@@ -160,7 +162,7 @@ export default function CatalogDashboardClient({
                 href={`https://business.facebook.com/commerce/catalogs/${catalogInfo.metaCatalogId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm shrink-0"
               >
                 View in Meta
                 <ExternalLink className="w-4 h-4" />
@@ -280,12 +282,12 @@ function StatCard({
   accent?: string;
 }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-700">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
-        <div className={`${accent || 'text-gray-400'}`}>{icon}</div>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between mb-1 sm:mb-2">
+        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">{label}</p>
+        <div className={`${accent || 'text-gray-400'} shrink-0`}>{icon}</div>
       </div>
-      <p className={`text-3xl font-semibold ${accent || 'text-gray-900 dark:text-white'}`}>
+      <p className={`text-2xl sm:text-3xl font-semibold truncate ${accent || 'text-gray-900 dark:text-white'}`}>
         {value}
       </p>
     </div>

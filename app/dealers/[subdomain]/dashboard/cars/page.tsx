@@ -73,8 +73,8 @@ export default async function DealerCarsPage({
         
         {canAddMore ? (
           <Link
-            href={`/dealers/${subdomain}/dashboard/cars/new`}
-            className="flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+            href={`/dealers/${subdomain}/cars/new`}
+            className="flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm min-h-[44px]"
           >
             <Plus className="w-5 h-5" />
             <span className="hidden sm:inline">Add New Car</span>
@@ -137,8 +137,8 @@ export default async function DealerCarsPage({
             Start adding cars to showcase on your storefront
           </p>
           <Link
-            href={`/dealers/${subdomain}/dashboard/cars/new`}
-            className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+            href={`/dealers/${subdomain}/cars/new`}
+            className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm min-h-[44px]"
           >
             <Plus className="w-5 h-5" />
             Add Your First Car
@@ -209,10 +209,10 @@ export default async function DealerCarsPage({
                     </div>
                     
                     {/* Actions */}
-                    <div className="flex gap-2 pt-2 border-t border-gray-100 dark:border-gray-700">
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100 dark:border-gray-700">
                       <Link 
                         href={`/dealers/${subdomain}/cars/${car.id}/edit`}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                        className="flex-1 min-w-[110px] min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm"
                       >
                         <Edit className="w-4 h-4" />
                         Edit

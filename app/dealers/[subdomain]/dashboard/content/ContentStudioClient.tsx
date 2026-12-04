@@ -70,14 +70,14 @@ export function ContentStudioClient() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
         <div className="flex items-start gap-3 mb-4">
-          <Sparkles className="w-6 h-6 text-blue-600 mt-1" />
+          <Sparkles className="w-6 h-6 text-blue-600 mt-1 shrink-0" />
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
               AI Content Generation
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
               Generate professional social media content with lifestyle scene transformations
             </p>
           </div>

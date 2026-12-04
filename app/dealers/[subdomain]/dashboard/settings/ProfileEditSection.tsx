@@ -79,17 +79,17 @@ export function ProfileEditSection({ dealer }: ProfileEditSectionProps) {
     formData.description !== (dealer.description || '');
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center">
+        <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center shrink-0">
           <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
         </div>
-        <div className="flex-1">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+        <div className="flex-1 min-w-0">
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
             Profile Information
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
             Update your personal and business details
           </p>
         </div>
@@ -238,7 +238,7 @@ export function ProfileEditSection({ dealer }: ProfileEditSectionProps) {
     }}
   >
     {({ open }: any) => (
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         {(formData.logo || dealer.logo) && (
           <div className="relative group">
             <img 

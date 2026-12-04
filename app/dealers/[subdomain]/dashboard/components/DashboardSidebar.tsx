@@ -45,13 +45,13 @@ export function DashboardSidebar({ dealer }: { dealer: Dealer }) {
       {/* Mobile menu button */}
       <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700"
+        className="lg:hidden fixed top-2.5 left-3 z-50 w-10 h-10 flex items-center justify-center bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700"
         aria-label="Toggle menu"
       >
         {mobileMenuOpen ? (
-          <X className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+          <X className="w-5 h-5 text-gray-700 dark:text-gray-300" />
         ) : (
-          <Menu className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+          <Menu className="w-5 h-5 text-gray-700 dark:text-gray-300" />
         )}
       </button>
 
@@ -69,7 +69,7 @@ export function DashboardSidebar({ dealer }: { dealer: Dealer }) {
         lg:translate-x-0
         fixed lg:relative
         inset-y-0 left-0
-        z-40 lg:z-0
+        z-50 lg:z-0
         w-64 flex-shrink-0
         bg-white dark:bg-gray-800
         border-r border-gray-200 dark:border-gray-700
@@ -77,16 +77,23 @@ export function DashboardSidebar({ dealer }: { dealer: Dealer }) {
         transition-transform duration-300 ease-in-out
       `}>
         {/* Header */}
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <Link href={`/dealers/${dealer.subdomain}/dashboard`} className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">{dealer.businessName.charAt(0)}</span>
+        <div className="p-5 sm:p-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-2">
+          <Link href={`/dealers/${dealer.subdomain}/dashboard`} className="flex items-center gap-3 min-w-0 flex-1" onClick={() => setMobileMenuOpen(false)}>
+            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
+              <span className="text-white font-bold text-xl">{(dealer.businessName || dealer.name || 'D').charAt(0).toUpperCase()}</span>
             </div>
-            <div>
-              <h2 className="text-md font-bold text-gray-900 dark:text-white">{dealer.businessName}</h2>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-md font-bold text-gray-900 dark:text-white truncate">{dealer.businessName || dealer.name}</h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{dealer.plan} Plan</p>
             </div>
           </Link>
+          <button
+            onClick={() => setMobileMenuOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Navigation */}

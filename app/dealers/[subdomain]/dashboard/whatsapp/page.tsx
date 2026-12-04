@@ -58,9 +58,9 @@ async function getWhatsAppData(subdomain: string) {
 export default async function WhatsAppDashboardPage({
   params,
 }: {
-  params: { subdomain: string }
+  params: Promise<{ subdomain: string }>
 }) {
-  const { subdomain } = params
+  const { subdomain } = await params
 
   if (!subdomain) {
     notFound()

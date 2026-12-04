@@ -92,34 +92,34 @@ export default function TemplatesClient({
   };
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
             Message Templates
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-2">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1 sm:mt-2">
             Create and manage WhatsApp message templates for bulk campaigns
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={handleSync}
             disabled={syncing || !dealer.whatsappBusinessVerified}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900 disabled:opacity-50 text-sm font-medium min-h-[44px]"
           >
-            <RefreshCw className={`w-5 h-5 ${syncing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-4 h-4 sm:w-5 sm:h-5 ${syncing ? "animate-spin" : ""}`} />
             {syncing ? "Syncing..." : "Sync from Meta"}
           </button>
 
           <button
             onClick={() => setShowCreateForm(true)}
             disabled={!dealer.whatsappBusinessVerified}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-medium min-h-[44px]"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
             Create Template
           </button>
         </div>
@@ -136,7 +136,7 @@ export default function TemplatesClient({
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <StatCard
           label="Total Templates"
           value={templates.length}
@@ -260,12 +260,12 @@ function StatCard({
   accent?: string;
 }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-700">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
-        <div className={accent || "text-gray-400"}>{icon}</div>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between mb-1 sm:mb-2">
+        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">{label}</p>
+        <div className={`${accent || "text-gray-400"} shrink-0`}>{icon}</div>
       </div>
-      <p className={`text-3xl font-semibold ${accent || "text-gray-900 dark:text-white"}`}>
+      <p className={`text-2xl sm:text-3xl font-semibold ${accent || "text-gray-900 dark:text-white"}`}>
         {value}
       </p>
     </div>

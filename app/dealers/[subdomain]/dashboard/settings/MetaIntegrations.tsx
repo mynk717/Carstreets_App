@@ -94,18 +94,18 @@ export function MetaIntegrations({ dealer, subdomain }: { dealer: any; subdomain
       )}
 
       {/* ========== WHATSAPP SECTION ========== */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 border border-gray-200 dark:border-gray-700">
-        <div className="flex items-start justify-between mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-6">
           <div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">
               WhatsApp Business Integration
             </h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
               Connect your WhatsApp Business Account to send bulk messages.
             </p>
           </div>
           {isWhatsAppConnected && (
-            <div className="flex items-center gap-2 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">
+            <div className="self-start flex items-center gap-2 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs sm:text-sm font-medium shrink-0">
               <CheckCircle2 className="w-4 h-4" />
               Connected
             </div>
@@ -153,18 +153,18 @@ export function MetaIntegrations({ dealer, subdomain }: { dealer: any; subdomain
       </div>
 
       {/* ========== FACEBOOK & INSTAGRAM SECTION ========== */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 border border-gray-200 dark:border-gray-700">
-        <div className="flex items-start justify-between mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-6">
           <div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">
               Facebook & Instagram Integration
             </h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
               Connect your Facebook Page (handles both Facebook and Instagram)
             </p>
           </div>
           {isFacebookConnected && (
-            <div className="flex items-center gap-2 px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
+            <div className="self-start flex items-center gap-2 px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs sm:text-sm font-medium shrink-0">
               <CheckCircle2 className="w-4 h-4" />
               Connected
             </div>

@@ -55,24 +55,24 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-4 py-8">
       <div className="w-full max-w-md">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
             Welcome Back
           </h1>
-          <p className="text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600">
             Sign in to your dealer account
           </p>
         </div>
 
         {/* Sign In Form */}
         <form 
-          className="bg-white p-8 rounded-2xl shadow-xl" 
+          className="bg-white p-6 sm:p-8 rounded-2xl shadow-xl" 
           onSubmit={handleSubmit}
         >
-          <h2 className="mb-6 text-2xl font-bold text-gray-900">Sign In</h2>
+          <h2 className="mb-5 sm:mb-6 text-xl sm:text-2xl font-bold text-gray-900">Sign In</h2>
 
           {/* Error Message */}
           {error && (
